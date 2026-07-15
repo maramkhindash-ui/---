@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>المستوى ١ - الأصوات (مجموعة ٣)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap');
+
+  :root{
+    --bg1:#E8F6EE;
+    --bg2:#D6F0E1;
+    --ink:#233A2E;
+    --purple:#7B5EA7;
+    --pink:#F2637B;
+    --yellow:#FFC145;
+    --green:#3FA672;
+    --blue:#4C9AD9;
+    --orange:#F0883E;
+    --teal:#3EB6AE;
+    --red:#E4573D;
+    --card:#FFFDF7;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+
+  html,body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Baloo Bhaijaan 2','Baloo 2', sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, #FFFFFF 0%, transparent 40%),
+      radial-gradient(circle at 90% 88%, #FFF6E0 0%, transparent 45%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    color:var(--ink);
+  }
+
+  body{ display:flex; justify-content:center; padding:20px 16px 60px; }
+
+  .stage{ width:100%; max-width:600px; text-align:center; position:relative; }
+
+  .level-badge{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    font-weight:800;
+    font-size:14px;
+    padding:6px 16px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+
+  .sound-toggle{
+    position:absolute; top:0; left:0;
+    background:var(--card); border:none;
+    width:44px; height:44px; border-radius:50%;
+    font-size:19px; cursor:pointer;
+    box-shadow:0 5px 0 rgba(35,58,46,0.14); z-index:5;
+  }
+  .sound-toggle:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(35,58,46,0.14); }
+
+  h1{
+    font-size:clamp(22px, 5.5vw, 30px);
+    font-weight:800; margin:4px 0 14px; color:var(--green);
+    text-shadow:2px 2px 0 #fff, 4px 4px 0 rgba(63,166,114,0.18);
+  }
+
+  .tabs{ display:flex; gap:10px; justify-content:center; margin-bottom:22px; }
+  .tab{
+    flex:1; max-width:230px; background:var(--card); border:none;
+    border-radius:16px; padding:12px 8px; font-family:inherit;
+    font-size:15px; font-weight:700; color:#A9BFB0; cursor:pointer;
+    box-shadow:0 5px 0 rgba(35,58,46,0.1);
+  }
+  .tab.active{ background:var(--green); color:#fff; box-shadow:0 5px 0 #2c7a54; }
+
+  .sub{ font-size:16px; font-weight:500; color:#5C7A67; margin-bottom:20px; }
+
+  section.hidden, .hidden{ display:none !important; }
+
+  .panel{ background:var(--card); border-radius:26px; padding:26px 20px; box-shadow:0 8px 0 rgba(35,58,46,0.12); }
+
+  .replay-btn{
+    background:var(--blue); color:#fff; border:none; border-radius:16px;
+    padding:12px 24px; font-family:inherit; font-size:17px; font-weight:700;
+    cursor:pointer; box-shadow:0 5px 0 #35719e; margin-bottom:22px;
+  }
+  .replay-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #35719e; }
+
+  .progress{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:4px 0 22px; }
+  .dot{ width:12px; height:12px; border-radius:50%; background:#DCEFE2; transition:all .3s ease; }
+  .dot.done{ background:var(--green); transform:scale(1.15); }
+  .dot.current{ background:var(--purple); }
+
+  .options{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .option{
+    background:#F2FBF5; border:none; border-radius:20px; padding:6px;
+    cursor:pointer; box-shadow:0 7px 0 rgba(35,58,46,0.1);
+    transition:transform .12s ease; aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .option:active{ transform:translateY(3px); }
+  .letter-glyph{ font-size:52px; font-weight:800; line-height:1; }
+
+  .option.correct-flash{ animation:pop .5s ease; box-shadow:0 7px 0 var(--green); }
+  .option.wrong-flash{ animation:shake .45s ease; box-shadow:0 7px 0 var(--pink); }
+
+  @keyframes pop{ 0%{transform:scale(1);} 45%{transform:scale(1.18);} 100%{transform:scale(1);} }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-8px);} 40%{transform:translateX(8px);}
+    60%{transform:translateX(-6px);} 80%{transform:translateX(6px);}
+  }
+
+  .speak-shape{
+    width:150px; height:150px; margin:0 auto 8px;
+    border-radius:24px; background:#F2FBF5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .speak-shape .letter-glyph{ font-size:90px; }
+
+  .speak-name{ font-size:22px; font-weight:700; color:#5C7A67; margin-bottom:18px; }
+
+  .mic-btn{
+    background:var(--pink); color:#fff; border:none; border-radius:50%;
+    width:88px; height:88px; font-size:34px; cursor:pointer;
+    box-shadow:0 7px 0 #b8435a; margin:6px auto 14px;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .1s ease;
+  }
+  .mic-btn:active{ transform:translateY(4px); box-shadow:0 3px 0 #b8435a; }
+  .mic-btn.listening{
+    background:var(--red); box-shadow:0 7px 0 #a5341f;
+    animation:mic-pulse 1s ease-in-out infinite;
+  }
+  @keyframes mic-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+
+  .mic-status{ min-height:24px; font-size:15px; font-weight:600; color:#8FA3AE; margin-bottom:10px; }
+
+  .skip-link{
+    background:none; border:none; color:#8FA3AE; font-family:inherit;
+    font-size:14px; text-decoration:underline; cursor:pointer; margin-top:6px;
+  }
+
+  .supervisor-section{
+    background:#F7F5FB;
+    border-radius:16px;
+    padding:14px 12px;
+    margin:6px 0 18px;
+  }
+  .supervisor-label{
+    font-size:14px;
+    font-weight:700;
+    color:#7A6A8A;
+    margin-bottom:10px;
+  }
+  .supervisor-buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .super-btn{
+    border:none;
+    border-radius:14px;
+    padding:10px 18px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .super-btn.correct{
+    background:var(--green);
+    color:#fff;
+    box-shadow:0 5px 0 #2c7a54;
+  }
+  .super-btn.correct:active{ transform:translateY(3px); box-shadow:0 2px 0 #2c7a54; }
+  .super-btn.retry{
+    background:#F0E6E8;
+    color:var(--red);
+    box-shadow:0 5px 0 #d8c4c7;
+  }
+  .super-btn.retry:active{ transform:translateY(3px); box-shadow:0 2px 0 #d8c4c7; }
+
+  .mic-warning{
+    background:#FFF1EC; color:var(--red); border-radius:14px; padding:14px;
+    font-size:14px; font-weight:600; margin-top:16px; line-height:1.6;
+  }
+
+  .feedback{
+    min-height:44px; font-size:23px; font-weight:800; display:flex;
+    align-items:center; justify-content:center; gap:8px; margin-top:18px;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .feedback.show{ opacity:1; }
+  .feedback.good{ color:var(--green); }
+  .feedback.bad{ color:var(--pink); }
+
+  .confetti{ position:fixed; top:-20px; font-size:22px; pointer-events:none; animation:fall linear forwards; z-index:999; }
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(360deg); opacity:0.9; } }
+
+  .finished{ background:var(--card); border-radius:28px; padding:36px 22px; box-shadow:0 10px 0 rgba(35,58,46,0.14); margin-top:10px; }
+  .finished h2{ color:var(--green); font-size:28px; margin:0 0 8px; }
+  .finished p{ font-size:17px; color:#5C7A67; margin:0 0 20px; }
+  .replay{
+    background:var(--green); color:#fff; border:none; border-radius:16px;
+    padding:13px 26px; font-family:inherit; font-size:17px; font-weight:700;
+    cursor:pointer; box-shadow:0 6px 0 #2c7a54;
+  }
+  .replay:active{ transform:translateY(4px); box-shadow:0 2px 0 #2c7a54; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <button class="sound-toggle" id="soundToggle" aria-label="تشغيل/إيقاف الصوت">🔊</button>
+  <div class="level-badge">المستوى ١ من ٦ - مجموعة ٣</div>
+  <h1>🔤 الأصوات</h1>
+
+  <div class="tabs">
+    <button class="tab active" id="tabListen">🎧 استمع واختر</button>
+    <button class="tab" id="tabSpeak">🎤 كرر ورددها</button>
+  </div>
+
+  <section id="listenMode">
+    <div class="sub">اضغط 🔊 واستمع للصوت، ثم اختر الحرف الصحيح</div>
+    <div class="panel">
+      <button class="replay-btn" id="replayListen">🔊 استمع للصوت</button>
+      <div class="progress" id="listenProgress"></div>
+      <div class="options" id="listenOptions"></div>
+      <div class="feedback" id="listenFeedback"></div>
+    </div>
+  </section>
+
+  <section id="speakMode" class="hidden">
+    <div class="sub">استمع للصوت ثم اضغط على المايكروفون وكرره</div>
+    <div class="panel">
+      <div class="speak-shape" id="speakShape"></div>
+      <div class="speak-name" id="speakName"></div>
+      <button class="replay-btn" id="replaySpeak">🔊 استمع للصوت</button>
+      <br>
+      <button class="mic-btn" id="micBtn">🎤</button>
+      <div class="mic-status" id="micStatus">اضغط وتحدث</div>
+      <div class="supervisor-section">
+        <div class="supervisor-label">👨‍👩‍👧 تقييم المشرف بعد المحاولة</div>
+        <div class="supervisor-buttons">
+          <button class="super-btn correct" id="superCorrect">✅ نطق صحيح</button>
+          <button class="super-btn retry" id="superRetry">🔁 يحتاج تدريب</button>
+        </div>
+      </div>
+      <div class="progress" id="speakProgress"></div>
+      <div class="feedback" id="speakFeedback"></div>
+      <button class="skip-link hidden" id="skipBtn">تخطي هذا الصوت ⏭</button>
+      <div class="mic-warning hidden" id="micWarning">
+        متصفحك لا يدعم التعرف على الصوت 🎤<br>
+        جرّب فتح الصفحة من متصفح Chrome، وتأكد من السماح بإذن المايكروفون.
+      </div>
+    </div>
+  </section>
+
+  <div class="finished hidden" id="finished">
+    <h2>🎉 أحسنت!</h2>
+    <p id="finishedText">أنهيت النشاط بنجاح</p>
+    <button class="replay" id="replayBtn">العب مرة أخرى</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Letter/sound data ----------
+   Each letter is paired with a short vowel (fatha) so it can be
+   pronounced as an isolated sound ("بَ", "تَ" ...) rather than
+   the letter's dictionary name ("باء"). */
+const ITEMS = ['ح','خ','ع','ص','ط','ث','ذ','ق'];
+
+const NAMES = {};       // what's shown on screen (bare letter)
+const SPOKEN = {};      // what's sent to TTS / matched against speech
+ITEMS.forEach(l => {
+  NAMES[l] = l;
+  SPOKEN[l] = l + '\u064E'; // letter + fatha
+});
+
+const COLORS = {
+  'ح': 'var(--pink)',
+  'خ': 'var(--yellow)',
+  'ع': 'var(--blue)',
+  'ص': 'var(--purple)',
+  'ط': 'var(--green)',
+  'ث': 'var(--orange)',
+  'ذ': 'var(--teal)',
+  'ق': 'var(--red)'
+};
+
+function letterCard(item){
+  return '<div class="letter-glyph" style="color:' + COLORS[item] + '">' + item + '</div>';
+}
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* ---------- Speech synthesis (TTS) ---------- */
+let soundOn = true;
+let arabicVoice = null;
+
+function pickArabicVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  arabicVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
+}
+if('speechSynthesis' in window){
+  pickArabicVoice();
+  speechSynthesis.onvoiceschanged = pickArabicVoice;
+}
+function speak(text, cb){
+  if(!('speechSynthesis' in window)){ if(cb) cb(); return; }
+  speechSynthesis.cancel();
+  if(!soundOn){ if(cb) cb(); return; }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ar-SA';
+  if(arabicVoice) utter.voice = arabicVoice;
+  utter.rate = 0.8;
+  utter.pitch = 1.05;
+  if(cb) utter.onend = cb;
+  speechSynthesis.speak(utter);
+}
+
+document.getElementById('soundToggle').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+});
+
+/* ---------- Tabs ---------- */
+const tabListen = document.getElementById('tabListen');
+const tabSpeak = document.getElementById('tabSpeak');
+const listenMode = document.getElementById('listenMode');
+const speakMode = document.getElementById('speakMode');
+const finishedEl = document.getElementById('finished');
+const finishedText = document.getElementById('finishedText');
+
+let activeTab = 'listen';
+
+function switchTab(tab){
+  activeTab = tab;
+  finishedEl.classList.add('hidden');
+  if(tab === 'listen'){
+    tabListen.classList.add('active');
+    tabSpeak.classList.remove('active');
+    listenMode.classList.remove('hidden');
+    speakMode.classList.add('hidden');
+    initListen();
+  } else {
+    tabSpeak.classList.add('active');
+    tabListen.classList.remove('active');
+    speakMode.classList.remove('hidden');
+    listenMode.classList.add('hidden');
+    initSpeak();
+  }
+}
+tabListen.addEventListener('click', () => switchTab('listen'));
+tabSpeak.addEventListener('click', () => switchTab('speak'));
+
+/* =========================================================
+   LISTEN MODE
+   ========================================================= */
+let listenRounds = [];
+let listenCurrent = 0;
+let listenLocked = false;
+
+const listenOptionsEl = document.getElementById('listenOptions');
+const listenProgressEl = document.getElementById('listenProgress');
+const listenFeedbackEl = document.getElementById('listenFeedback');
+
+function buildListenRounds(){
+  const targets = shuffle(ITEMS);
+  return targets.map(target => {
+    const distractors = shuffle(ITEMS.filter(s => s !== target)).slice(0, 2);
+    return { target, options: shuffle([target, ...distractors]) };
+  });
+}
+
+function renderListenProgress(){
+  listenProgressEl.innerHTML = '';
+  listenRounds.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < listenCurrent ? ' done' : i === listenCurrent ? ' current' : '');
+    listenProgressEl.appendChild(d);
+  });
+}
+
+function renderListenRound(){
+  listenLocked = false;
+  listenFeedbackEl.className = 'feedback';
+  listenFeedbackEl.textContent = '';
+  const round = listenRounds[listenCurrent];
+
+  listenOptionsEl.innerHTML = '';
+  round.options.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = letterCard(item);
+    btn.setAttribute('aria-label', NAMES[item]);
+    btn.addEventListener('click', () => handleListenChoice(item, round.target, btn));
+    listenOptionsEl.appendChild(btn);
+  });
+
+  renderListenProgress();
+  setTimeout(() => speak(SPOKEN[round.target]), 350);
+}
+
+function handleListenChoice(chosen, target, btn){
+  if(listenLocked) return;
+  if(chosen === target){
+    listenLocked = true;
+    btn.classList.add('correct-flash');
+    listenFeedbackEl.textContent = '✅ ممتاز!';
+    listenFeedbackEl.className = 'feedback show good';
+    speak('ممتاز');
+    spawnConfetti();
+    setTimeout(() => {
+      listenCurrent++;
+      if(listenCurrent >= listenRounds.length){
+        finishedText.textContent = 'أحسنت! ميّزت كل الأصوات بالاستماع';
+        listenMode.classList.add('hidden');
+        finishedEl.classList.remove('hidden');
+        speak('أحسنت! أنهيت نشاط الاستماع بنجاح');
+      } else {
+        renderListenRound();
+      }
+    }, 850);
+  } else {
+    btn.classList.add('wrong-flash');
+    listenFeedbackEl.textContent = '❌ حاول مرة أخرى';
+    listenFeedbackEl.className = 'feedback show bad';
+    speak('حاول مرة أخرى');
+    setTimeout(() => btn.classList.remove('wrong-flash'), 450);
+  }
+}
+
+document.getElementById('replayListen').addEventListener('click', () => {
+  speak(SPOKEN[listenRounds[listenCurrent].target]);
+});
+
+function initListen(){
+  listenRounds = buildListenRounds();
+  listenCurrent = 0;
+  renderListenRound();
+}
+
+/* =========================================================
+   SPEAK MODE
+   ========================================================= */
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let speakOrder = [];
+let speakCurrent = 0;
+let recognizing = false;
+let recognizer = null;
+
+const speakShapeEl = document.getElementById('speakShape');
+const speakNameEl = document.getElementById('speakName');
+const speakProgressEl = document.getElementById('speakProgress');
+const speakFeedbackEl = document.getElementById('speakFeedback');
+const micBtn = document.getElementById('micBtn');
+const micStatusEl = document.getElementById('micStatus');
+const micWarningEl = document.getElementById('micWarning');
+const skipBtn = document.getElementById('skipBtn');
+
+function normalizeArabic(text){
+  return (text || '')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[إأآا]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, '')
+    .trim();
+}
+
+function renderSpeakProgress(){
+  speakProgressEl.innerHTML = '';
+  speakOrder.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < speakCurrent ? ' done' : i === speakCurrent ? ' current' : '');
+    speakProgressEl.appendChild(d);
+  });
+}
+
+function renderSpeakRound(){
+  speakFeedbackEl.className = 'feedback';
+  speakFeedbackEl.textContent = '';
+  skipBtn.classList.add('hidden');
+  const item = speakOrder[speakCurrent];
+  speakShapeEl.innerHTML = letterCard(item);
+  speakNameEl.textContent = 'الصوت: ' + item + '  (' + SPOKEN[item] + ')';
+  micStatusEl.textContent = 'اضغط وتحدث';
+  renderSpeakProgress();
+  setTimeout(() => speak(SPOKEN[item]), 350);
+}
+
+function handleSpeakSuccess(){
+  speakFeedbackEl.textContent = '✅ ممتاز!';
+  speakFeedbackEl.className = 'feedback show good';
+  speak('ممتاز');
+  spawnConfetti();
+  setTimeout(() => {
+    speakCurrent++;
+    if(speakCurrent >= speakOrder.length){
+      finishedText.textContent = 'أحسنت! نطقت كل الأصوات بشكل صحيح';
+      speakMode.classList.add('hidden');
+      finishedEl.classList.remove('hidden');
+      speak('أحسنت! أنهيت نشاط النطق بنجاح');
+    } else {
+      renderSpeakRound();
+    }
+  }, 900);
+}
+
+function handleSpeakFail(){
+  speakFeedbackEl.textContent = '❌ حاول مرة أخرى';
+  speakFeedbackEl.className = 'feedback show bad';
+  speak('حاول مرة أخرى');
+  skipBtn.classList.remove('hidden');
+}
+
+skipBtn.addEventListener('click', () => {
+  speakCurrent++;
+  if(speakCurrent >= speakOrder.length){
+    finishedText.textContent = 'أنهيت النشاط';
+    speakMode.classList.add('hidden');
+    finishedEl.classList.remove('hidden');
+  } else {
+    renderSpeakRound();
+  }
+});
+
+document.getElementById('replaySpeak').addEventListener('click', () => {
+  speak(SPOKEN[speakOrder[speakCurrent]]);
+});
+
+if(SpeechRecognitionAPI){
+  recognizer = new SpeechRecognitionAPI();
+  recognizer.lang = 'ar-SA';
+  recognizer.continuous = false;
+  recognizer.interimResults = false;
+  recognizer.maxAlternatives = 3;
+
+  recognizer.onstart = () => {
+    recognizing = true;
+    micBtn.classList.add('listening');
+    micStatusEl.textContent = '🎙️ يستمع الآن...';
+  };
+
+  recognizer.onresult = (event) => {
+    // We no longer auto-grade correctness here: automatic speech recognition
+    // is tuned for typical speech and is not a reliable judge of articulation
+    // for children with speech/pronunciation difficulties. We simply confirm
+    // that an attempt was captured and let the supervisor make the call.
+    const heard = event.results[0][0] ? event.results[0][0].transcript : '';
+    micStatusEl.textContent = heard
+      ? ('🎙️ تم تسجيل المحاولة (سمع النظام: "' + heard + '") — بانتظار تقييم المشرف')
+      : '🎙️ تم تسجيل المحاولة — بانتظار تقييم المشرف';
+  };
+
+  recognizer.onerror = (event) => {
+    recognizing = false;
+    micBtn.classList.remove('listening');
+    if(event.error === 'not-allowed' || event.error === 'service-not-allowed'){
+      micStatusEl.textContent = 'الرجاء السماح باستخدام المايكروفون';
+    } else if(event.error === 'no-speech'){
+      micStatusEl.textContent = 'لم أسمع شيئًا، حاول مرة أخرى';
+    } else {
+      micStatusEl.textContent = 'حدث خطأ، حاول مرة أخرى';
+    }
+  };
+
+  recognizer.onend = () => {
+    recognizing = false;
+    micBtn.classList.remove('listening');
+    if(micStatusEl.textContent === '🎙️ يستمع الآن...'){
+      micStatusEl.textContent = 'اضغط وتحدث';
+    }
+  };
+
+  micBtn.addEventListener('click', () => {
+    if(recognizing) return;
+    speakFeedbackEl.className = 'feedback';
+    try{
+      recognizer.start();
+    }catch(e){
+      micStatusEl.textContent = 'حاول مرة أخرى';
+    }
+  });
+} else {
+  micWarningEl.classList.remove('hidden');
+  micBtn.disabled = true;
+  micBtn.style.opacity = '0.5';
+  micStatusEl.textContent = 'غير متاح على هذا المتصفح';
+}
+
+document.getElementById('superCorrect').addEventListener('click', () => {
+  handleSpeakSuccess();
+});
+document.getElementById('superRetry').addEventListener('click', () => {
+  handleSpeakFail();
+});
+
+function initSpeak(){
+  speakOrder = shuffle(ITEMS);
+  speakCurrent = 0;
+  renderSpeakRound();
+}
+
+/* ---------- Shared: confetti + replay ---------- */
+function spawnConfetti(){
+  const emojis = ['🎉','⭐','🎊','✨'];
+  for(let i=0;i<12;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDuration = (1.5 + Math.random()*1.1) + 's';
+    el.style.fontSize = (16 + Math.random()*14) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2800);
+  }
+}
+
+document.getElementById('replayBtn').addEventListener('click', () => {
+  finishedEl.classList.add('hidden');
+  if(activeTab === 'listen'){
+    listenMode.classList.remove('hidden');
+    initListen();
+  } else {
+    speakMode.classList.remove('hidden');
+    initSpeak();
+  }
+});
+
+/* ---------- Init ---------- */
+initListen();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
